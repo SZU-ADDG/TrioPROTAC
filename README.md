@@ -2,19 +2,39 @@
 
 # TrioPROTAC
 
-**Molecular input utilities for computational PROTAC research**
+**Structure-guided linker design for complete PROTAC molecules**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
 ![RDKit](https://img.shields.io/badge/Chemistry-RDKit-269B87)
 ![Release](https://img.shields.io/badge/Release-Initial-8A70A6)
 
-[Usage guide](docs/usage.md) · [Source](src/trioprotac_utils) · [Tests](tests) · [Issues](https://github.com/SZU-ADDG/TrioPROTAC/issues) · [Contact](mailto:jijunkai@szu.edu.cn)
+[About](#overview) · [Research focus](#research-focus) · [Installation](#installation) · [Usage guide](docs/usage.md) · [Source](src/trioprotac_utils) · [Contact](mailto:jijunkai@szu.edu.cn)
 
 </div>
 
 ## Overview
 
-TrioPROTAC is a research project on computational PROTAC design. This initial software release provides practical utilities for preparing and inspecting molecular inputs.
+TrioPROTAC is a research framework for the structure-guided design of complete proteolysis-targeting chimeras (PROTACs). A PROTAC connects a ligand for a protein of interest to a ligand for an E3 ubiquitin ligase. The linker must join these two molecular endpoints within the space available at the protein interface.
+
+Choosing the binding ligands leaves a substantial molecular design problem. Changes in linker length, ring systems, and attachment paths produce different ways to connect the same endpoints. Computational design can help explore these alternatives and supply distinct complete molecules for subsequent evaluation.
+
+Our research focuses on expanding the set of chemically distinct, structurally feasible PROTAC designs under a finite computational budget. The aim is to give researchers more linker choices for a specified protein pair while retaining the required ligand endpoints.
+
+## Research focus
+
+| Design objective | Why it matters |
+|---|---|
+| Complete PROTAC molecules | Evaluate each proposed linker in the context of both binding ligands |
+| Endpoint preservation | Retain the specified ligands and their attachment requirements |
+| Protein-interface geometry | Account for the space between the target protein and the E3 ligase |
+| Distinct linker choices | Explore different chain lengths, ring systems, and connecting paths |
+| Efficient exploration | Make productive use of limited molecular preparation and evaluation budgets |
+
+These objectives guide the research project. The software currently available in this repository is described below.
+
+## Software in this release
+
+This initial release provides working molecular input utilities built with RDKit. They support routine preparation and inspection of user-provided molecules through a command-line tool and a Python API.
 
 | Utility | Capability |
 |---|---|
@@ -46,7 +66,27 @@ Inspect your own SDF file and save a CSV summary:
 trioprotac-inspect --sdf your_molecules.sdf --output molecule_summary.csv
 ```
 
-The module entrypoint is also available as `python -m trioprotac_utils`. See the [usage guide](docs/usage.md) for the Python API and input formats.
+The module entrypoint is also available as `python -m trioprotac_utils`.
+
+Use the same functions in Python:
+
+```python
+from trioprotac_utils import canonical_smiles, molecule_summary, parse_smiles
+
+canonical = canonical_smiles("OCC")
+properties = molecule_summary(parse_smiles("CCO"))
+```
+
+Molecular summaries include canonical isomeric SMILES, heavy-atom count, formal charge, molecular weight, and rotatable-bond count. Specified stereochemistry is retained during canonicalization. See the [usage guide](docs/usage.md) for SDF handling and the complete input and output conventions.
+
+## Repository guide
+
+| Location | Contents |
+|---|---|
+| [`src/trioprotac_utils/`](src/trioprotac_utils) | Molecular handling functions, file input and output, and the CLI |
+| [`docs/usage.md`](docs/usage.md) | Command-line examples and Python API usage |
+| [`tests/`](tests) | Executable software tests using standard small molecules |
+| [`pyproject.toml`](pyproject.toml) | Package metadata, dependencies, and installation settings |
 
 ## Development
 
